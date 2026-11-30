@@ -21,7 +21,7 @@ export function ProfileHero({ p, lead, onOpen, action }: { p: Person; lead?: Med
             id={lead?.id}
             focus={lead}
             alt={lead?.caption ?? (lead ? `${p.displayName}'s main photo` : `${p.displayName} hasn't added a photo yet`)}
-            className="aspect-[4/5] max-h-[78dvh] w-full"
+            className="aspect-[4/5] max-h-[max(22rem,calc(100dvh-17rem))] w-full md:max-h-[max(24rem,calc(100dvh-17.5rem))]"
             rounded="rounded-none sm:rounded-[1.75rem]"
           />
         </button>

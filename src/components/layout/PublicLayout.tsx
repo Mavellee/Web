@@ -36,14 +36,14 @@ export function PublicLayout() {
       <header className="sticky top-0 z-30 border-b border-transparent bg-parchment/85 backdrop-blur supports-[backdrop-filter]:bg-parchment/75">
         <div className="container-page flex h-[4.5rem] items-center justify-between py-3">
           <Logo />
-          <nav aria-label="Main" className="hidden items-center gap-1 md:flex">
+          <nav aria-label="Main" className="hidden items-center gap-1 lg:flex">
             {NAV.map((n) => (
-              <NavLink key={n.to} to={n.to} className={({ isActive }) => cx("rounded-full px-4 py-2 text-sm font-medium transition", isActive ? "text-primary" : "text-ink-soft hover:text-ink")}>
+              <NavLink key={n.to} to={n.to} className={({ isActive }) => cx("whitespace-nowrap rounded-full px-3 py-2 text-sm font-medium transition xl:px-4", isActive ? "text-primary" : "text-ink-soft hover:text-ink")}>
                 {n.label}
               </NavLink>
             ))}
           </nav>
-          <div className="hidden items-center gap-2 md:flex">
+          <div className="hidden shrink-0 items-center gap-2 whitespace-nowrap lg:flex">
             <ThemeToggle className="text-ink-soft hover:bg-ink/5" />
             {account ? (
               <ButtonLink to="/app">Open Mavelle</ButtonLink>
@@ -56,13 +56,13 @@ export function PublicLayout() {
               </>
             )}
           </div>
-          <ThemeToggle className="ml-auto text-ink-soft md:hidden" />
-          <button type="button" className="rounded-full p-2 text-ink md:hidden" aria-expanded={open} aria-controls="mobile-nav" aria-label={open ? "Close menu" : "Open menu"} onClick={() => setOpen((o) => !o)}>
+          <ThemeToggle className="ml-auto text-ink-soft lg:hidden" />
+          <button type="button" className="grid h-11 w-11 place-items-center rounded-full text-ink lg:hidden" aria-expanded={open} aria-controls="mobile-nav" aria-label={open ? "Close menu" : "Open menu"} onClick={() => setOpen((o) => !o)}>
             <Icon name={open ? "close" : "menu"} className="h-6 w-6" />
           </button>
         </div>
         {open && (
-          <nav id="mobile-nav" aria-label="Main" className="container-page animate-rise pb-6 md:hidden">
+          <nav id="mobile-nav" aria-label="Main" className="container-page animate-rise pb-6 lg:hidden">
             <ul className="space-y-1 border-t hairline pt-4">
               {NAV.map((n) => (
                 <li key={n.to}>
@@ -72,7 +72,7 @@ export function PublicLayout() {
                 </li>
               ))}
             </ul>
-            <div className="mt-4 grid grid-cols-2 gap-2">
+            <div className="mt-4 grid grid-cols-2 gap-2 sm:max-w-md">
               {account ? (
                 <ButtonLink to="/app" className="col-span-2">
                   Open Mavelle

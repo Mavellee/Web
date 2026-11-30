@@ -26,6 +26,11 @@
     -webkit-tap-highlight-color: transparent;
     text-rendering: optimizeLegibility;
   }
+  /* Checkboxes and radios sit beside long labels; never let flex layouts squash them. */
+  input[type="checkbox"],
+  input[type="radio"] {
+    flex-shrink: 0;
+  }
   body {
     @apply bg-parchment font-sans text-ink antialiased;
     /* Warm parchment with a faint blush in the corners, like aged writing paper. */

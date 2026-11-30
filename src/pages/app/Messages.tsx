@@ -104,7 +104,7 @@ function AstroEntry({ matchId }: { matchId: string }) {
   if (!data?.available) return null;
   if (!data.hasReport && (data.status === "DECLINED" || !data.eligible)) return null;
   return (
-    <Link to={`/app/astro/${matchId}`} aria-label="Mavelle Astro" className="inline-flex shrink-0 items-center gap-1.5 rounded-full border border-gold/50 bg-gold-soft/40 px-3 py-1.5 text-xs font-semibold text-gold-ink hover:bg-gold-soft">
+    <Link to={`/app/astro/${matchId}`} aria-label="Mavelle Astro" className="inline-flex min-h-10 min-w-10 shrink-0 items-center justify-center gap-1.5 rounded-full border border-gold/50 bg-gold-soft/40 px-3 py-1.5 text-xs font-semibold text-gold-ink hover:bg-gold-soft sm:min-h-0">
       <Icon name="star" className="h-3.5 w-3.5" />
       <span className="hidden sm:inline">{data.hasReport ? "Your Cosmic Connection" : "Mavelle Astro"}</span>
     </Link>

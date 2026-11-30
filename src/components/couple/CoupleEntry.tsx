@@ -10,7 +10,7 @@ import { Dialog } from "../ui/Dialog";
 import { Icon } from "../ui/Icon";
 import { useToast } from "../ui/Toast";
 
-const PILL = "inline-flex shrink-0 items-center gap-1.5 rounded-full border px-3 py-1.5 text-xs font-semibold";
+const PILL = "inline-flex min-h-10 min-w-10 shrink-0 items-center justify-center gap-1.5 rounded-full border px-3 py-1.5 text-xs font-semibold sm:min-h-0";
 
 /** The chat-header control for "We're together": asking, answering, and the way into the couple space. */
 export function CoupleEntry({ matchId, name }: { matchId: string; name: string }) {

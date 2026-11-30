@@ -144,7 +144,7 @@ export function Onboarding() {
           <ol className="grid grid-cols-7 gap-1">
             {STEPS.map((s, i) => (
               <li key={s.key}>
-                <button type="button" disabled={!unlocked} onClick={() => go(s.key)} aria-current={s.key === step ? "step" : undefined} aria-label={`Step ${i + 1}: ${s.title}${done[s.key] ? " (complete)" : ""}`} className="block w-full py-1.5 text-left disabled:cursor-default">
+                <button type="button" disabled={!unlocked} onClick={() => go(s.key)} aria-current={s.key === step ? "step" : undefined} aria-label={`Step ${i + 1}: ${s.title}${done[s.key] ? " (complete)" : ""}`} className="block w-full py-3 text-left disabled:cursor-default xl:py-1.5">
                   <span className={cx("block h-1.5 rounded-full transition-colors duration-500", s.key === step ? "bg-primary" : done[s.key] ? "bg-primary-200" : "bg-line")} />
                   <span className={cx("mt-1.5 hidden truncate text-[11px] xl:block", s.key === step ? "font-semibold text-primary" : "text-ink-muted")}>{s.title}</span>
                 </button>

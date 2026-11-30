@@ -268,7 +268,7 @@ export function Discover() {
 function ActionBar({ name, id, busy, onPass, onLike, onDetail, onCompat }: { name: string; id: string; busy: string | null; onPass: () => void; onLike: () => void; onDetail: () => void; onCompat: () => void }) {
   const working = busy?.startsWith(id) ?? false;
   return (
-    <div className="pointer-events-none fixed inset-x-0 bottom-[4.75rem] z-20 flex justify-center px-4 md:bottom-6 md:left-[17rem]">
+    <div className="pointer-events-none fixed inset-x-0 bottom-[4.75rem] z-20 flex justify-center px-4 md:bottom-6 md:left-[15rem] lg:left-[17rem]">
       <div role="toolbar" aria-label={`Actions for ${name}`} className="pointer-events-auto flex items-center gap-1.5 rounded-full border hairline bg-surface/95 p-1.5 shadow-lift backdrop-blur sm:gap-2 sm:p-2">
         <button type="button" onClick={onPass} disabled={working} aria-label={`Pass on ${name}`} className="flex h-11 w-11 items-center sm:h-12 sm:w-12 justify-center rounded-full border border-line bg-surface text-ink-soft transition hover:border-ink/30 hover:text-ink disabled:opacity-50">
           <Icon name="close" className="h-6 w-6" />
@@ -350,7 +350,7 @@ function DetailPicker({ open, profile, onClose, onPick }: { open: boolean; profi
 function ProfileSkeleton() {
   return (
     <div role="status" aria-label="Loading profile" className="mx-auto max-w-2xl space-y-8">
-      <Skeleton className="aspect-[4/5] max-h-[78dvh] w-full rounded-[1.75rem]" />
+      <Skeleton className="aspect-[4/5] max-h-[max(22rem,calc(100dvh-17rem))] w-full rounded-[1.75rem] md:max-h-[max(24rem,calc(100dvh-17.5rem))]" />
       <div className="space-y-4">
         <Skeleton className="h-4 w-24" />
         <Skeleton className="h-7 w-2/3" />

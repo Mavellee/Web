@@ -98,7 +98,7 @@ export function AppShell() {
   };
 
   return (
-    <div className="min-h-dvh md:grid md:grid-cols-[17rem_1fr]">
+    <div className="min-h-dvh md:grid md:grid-cols-[15rem_1fr] lg:grid-cols-[17rem_1fr]">
       <a href="#app-main" className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus:rounded-full focus:bg-primary focus:px-4 focus:py-2 focus:text-surface">
         Skip to content
       </a>
@@ -132,7 +132,7 @@ export function AppShell() {
             <span className="flex-1">Notifications</span>
             {!!unreadNotes && <span className="h-2 w-2 rounded-full bg-gold" aria-label={`${unreadNotes} unread`} />}
           </Link>
-          <div className="flex items-center gap-3 rounded-2xl px-3 py-2">
+          <div className="flex items-center gap-2 rounded-2xl px-1 py-2 lg:gap-3 lg:px-3">
             <Avatar id={account?.avatarPhotoId} name={account?.displayName ?? "You"} size="h-9 w-9" />
             <div className="min-w-0 flex-1">
               <p className="truncate text-sm font-semibold">{account?.displayName ?? "You"}</p>

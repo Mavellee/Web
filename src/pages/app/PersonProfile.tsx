@@ -71,7 +71,7 @@ export function PersonProfile() {
   return (
     <AppPage wide>
       <div className="mb-6 flex items-center justify-between">
-        <button type="button" onClick={() => navigate(-1)} className="inline-flex items-center gap-1.5 rounded-full text-sm font-semibold text-ink-soft hover:text-ink">
+        <button type="button" onClick={() => navigate(-1)} className="-ml-2 inline-flex min-h-11 items-center gap-1.5 rounded-full px-2 text-sm font-semibold text-ink-soft hover:text-ink">
           <Icon name="back" className="h-4 w-4" /> Back
         </button>
         {isMe ? (
