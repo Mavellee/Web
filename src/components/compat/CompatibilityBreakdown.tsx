@@ -32,7 +32,7 @@ export function CompatibilityBreakdown({ result, otherName }: { result: CompatRe
               <span className="text-ink-muted">{d.score === null ? "No data" : `${d.score}%`}</span>
             </div>
             <div className="mt-2 h-1.5 overflow-hidden rounded-full bg-surface" role="presentation">
-              <div className="h-full rounded-full bg-primary transition-all duration-700" style={{ width: `${d.score ?? 0}%` }} />
+              <div className="h-full rounded-full bg-primary transition-[width] duration-500 ease-out" style={{ width: `${d.score ?? 0}%` }} />
             </div>
             {d.missing > 0 && <p className="mt-1.5 text-xs text-ink-muted">{d.missing} answered by only one of you</p>}
           </li>

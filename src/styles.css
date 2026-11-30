@@ -22,6 +22,8 @@
   }
   html {
     -webkit-text-size-adjust: 100%;
+    /* No grey flash on tap; every pressable gives its own feedback instead. */
+    -webkit-tap-highlight-color: transparent;
     text-rendering: optimizeLegibility;
   }
   body {
@@ -99,6 +101,38 @@
   .hairline {
     @apply border-line;
   }
+}
+
+/* Overlays. Modals grow from the centre; sheets rise from the bottom edge; side panels slide in from the right. */
+@keyframes modal-in {
+  from { opacity: 0; transform: scale(0.96); }
+}
+@keyframes sheet-in {
+  from { transform: translateY(100%); }
+}
+@keyframes panel-in {
+  from { transform: translateX(100%); }
+}
+@keyframes backdrop-in {
+  from { opacity: 0; }
+}
+dialog[open][data-motion="modal"] {
+  animation: modal-in 220ms cubic-bezier(0.23, 1, 0.32, 1);
+}
+dialog[open][data-motion="side"],
+dialog[open][data-motion="sheet"] {
+  animation: sheet-in 420ms cubic-bezier(0.32, 0.72, 0, 1);
+}
+@media (min-width: 640px) {
+  dialog[open][data-motion="side"] {
+    animation-name: panel-in;
+  }
+  dialog[open][data-motion="sheet"] {
+    animation: modal-in 240ms cubic-bezier(0.23, 1, 0.32, 1);
+  }
+}
+dialog[open]::backdrop {
+  animation: backdrop-in 220ms cubic-bezier(0.23, 1, 0.32, 1);
 }
 
 @media (prefers-reduced-motion: reduce) {

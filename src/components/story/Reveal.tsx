@@ -16,5 +16,5 @@ export function Reveal({ children, className }: { children: ReactNode; className
     seen.observe(ref.current);
     return () => seen.disconnect();
   }, [shown]);
-  return <div ref={ref} className={cx("transition duration-700 ease-out", shown ? "translate-y-0 opacity-100" : "translate-y-4 opacity-0", className)}>{children}</div>;
+  return <div ref={ref} className={cx("transition-[opacity,transform] duration-500 ease-out", shown ? "translate-y-0 opacity-100" : "translate-y-3 opacity-0", className)}>{children}</div>;
 }

@@ -13,6 +13,8 @@ const brandForeground = {
 
 export default {
   content: ["./index.html", "./src/**/*.{ts,tsx}"],
+  // hover: styles only on devices that really hover, so a tap on a phone never leaves a card "stuck" lifted.
+  future: { hoverOnlyWhenSupported: true },
   theme: {
     extend: {
       colors: {
@@ -57,11 +59,19 @@ export default {
         lift: "0 2px 4px rgba(48,35,42,0.05), 0 18px 40px -18px rgba(100,30,50,0.32)",
       },
       borderRadius: { "4xl": "2rem" },
+      // Strong custom curves (the built-in ones are too weak). `transition` with no ease class uses ease-out.
+      transitionTimingFunction: {
+        DEFAULT: "cubic-bezier(0.23, 1, 0.32, 1)",
+        out: "cubic-bezier(0.23, 1, 0.32, 1)",
+        "in-out": "cubic-bezier(0.77, 0, 0.175, 1)",
+        drawer: "cubic-bezier(0.32, 0.72, 0, 1)",
+      },
       keyframes: {
         rise: { from: { opacity: "0", transform: "translateY(8px)" }, to: { opacity: "1", transform: "none" } },
+        pop: { from: { opacity: "0", transform: "scale(0.96)" }, to: { opacity: "1", transform: "none" } },
         shimmer: { "100%": { transform: "translateX(100%)" } },
       },
-      animation: { rise: "rise 400ms cubic-bezier(.2,.7,.2,1) both" },
+      animation: { rise: "rise 360ms cubic-bezier(0.23, 1, 0.32, 1) both", pop: "pop 160ms cubic-bezier(0.23, 1, 0.32, 1) both" },
     },
   },
   plugins: [plugin(({ addBase }) => addBase({ ":root": cssVariables, '[data-theme="dark"]': darkCssVariables }))],

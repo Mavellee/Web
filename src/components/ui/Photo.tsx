@@ -28,7 +28,7 @@ export function Photo({ id, alt, className, rounded = "rounded-3xl", position = 
         onLoad={() => setState("loaded")}
         onError={() => setState("error")}
         style={focus ? { objectPosition: `${focus.focusX}% ${focus.focusY}%` } : undefined}
-        className={cx("h-full w-full object-cover transition-opacity duration-500", !focus && position, state === "loaded" ? "opacity-100" : "opacity-0")}
+        className={cx("h-full w-full object-cover transition-opacity duration-300", !focus && position, state === "loaded" ? "opacity-100" : "opacity-0")}
       />
     </div>
   );

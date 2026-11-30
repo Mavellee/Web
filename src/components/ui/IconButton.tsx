@@ -17,7 +17,7 @@ export const IconButton = forwardRef<HTMLButtonElement, ButtonHTMLAttributes<HTM
 ) {
   const dims = size === "sm" ? "h-9 w-9" : size === "lg" ? "h-14 w-14" : "h-11 w-11";
   return (
-    <button ref={ref} type={type} aria-label={label} title={label} className={cx("inline-flex shrink-0 items-center justify-center rounded-full transition duration-200 active:scale-95 disabled:opacity-50", dims, tones[tone], className)} {...rest}>
+    <button ref={ref} type={type} aria-label={label} title={label} className={cx("inline-flex shrink-0 items-center justify-center rounded-full transition duration-150 active:scale-[0.94] disabled:opacity-50", dims, tones[tone], className)} {...rest}>
       <Icon name={icon} className={size === "lg" ? "h-6 w-6" : "h-5 w-5"} />
     </button>
   );

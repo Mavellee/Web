@@ -28,7 +28,7 @@ export function Tabs<T extends string>({ tabs, value, onChange, label, className
             tabIndex={active ? 0 : -1}
             onKeyDown={(e) => onKey(e, i)}
             onClick={() => onChange(t.value)}
-            className={cx("inline-flex shrink-0 items-center gap-2 rounded-full px-4 py-2 text-sm font-semibold transition duration-200", active ? "bg-primary text-surface shadow-soft" : "text-ink-soft hover:text-ink")}
+            className={cx("inline-flex shrink-0 items-center gap-2 rounded-full px-4 py-2 text-sm font-semibold transition duration-150 active:scale-[0.97]", active ? "bg-primary text-surface shadow-soft" : "text-ink-soft hover:text-ink")}
           >
             {t.label}
             {t.count !== undefined && <span className={cx("rounded-full px-1.5 text-xs", active ? "bg-parchment/20" : "bg-ink/5")}>{t.count}</span>}

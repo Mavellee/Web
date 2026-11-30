@@ -50,7 +50,7 @@ export function Compatibility() {
                         </span>
                       </div>
                       <div className="mt-1 h-1 overflow-hidden rounded-full bg-parchment-deep">
-                        <div className="h-full rounded-full bg-primary transition-all duration-500" style={{ width: `${(done / total) * 100}%` }} />
+                        <div className="h-full rounded-full bg-primary transition-[width] duration-500 ease-out" style={{ width: `${(done / total) * 100}%` }} />
                       </div>
                     </li>
                   );

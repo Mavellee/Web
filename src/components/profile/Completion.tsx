@@ -35,10 +35,10 @@ export function CompletionMeter({ items, onGo }: { items: CompletionItem[]; onGo
         <h2 id="completion-title" className="font-sans text-sm font-semibold">
           Profile completeness
         </h2>
-        <span className="font-serif text-2xl text-primary">{pct}%</span>
+        <span className="font-serif text-2xl tabular-nums text-primary">{pct}%</span>
       </div>
       <div className="mt-3 h-2 overflow-hidden rounded-full bg-parchment-deep" role="progressbar" aria-valuenow={pct} aria-valuemin={0} aria-valuemax={100} aria-label="Profile completeness">
-        <div className="h-full rounded-full bg-gradient-to-r from-accent to-primary transition-all duration-700" style={{ width: `${pct}%` }} />
+        <div className="h-full rounded-full bg-gradient-to-r from-accent to-primary transition-[width] duration-500 ease-out" style={{ width: `${pct}%` }} />
       </div>
       {todo.length ? (
         <ul className="mt-4 space-y-1">

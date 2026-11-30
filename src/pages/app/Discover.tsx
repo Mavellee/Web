@@ -302,7 +302,7 @@ function DetailPicker({ open, profile, onClose, onPick }: { open: boolean; profi
                   <button
                     type="button"
                     onClick={() => onPick({ kind: "MEDIA", ref: m.id, label: m.kind === "VIDEO" ? "Video" : "Photo", quote: m.caption ?? "", media: m })}
-                    className="block w-full rounded-2xl text-left transition hover:-translate-y-0.5 focus-visible:ring-2 focus-visible:ring-primary"
+                    className="block w-full rounded-2xl text-left transition-transform duration-200 hover:-translate-y-0.5 active:scale-[0.99] focus-visible:ring-2 focus-visible:ring-primary"
                     aria-label={`Respond to ${m.kind === "VIDEO" ? "video" : "photo"} ${k + 1}${m.caption ? `: ${m.caption}` : ""}`}
                   >
                     <MediaThumb item={m} alt="" className="aspect-[4/5] w-full" />

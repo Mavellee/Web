@@ -271,7 +271,7 @@ export function MediaWorkspace({ media, limits, onChange }: { media: OwnMediaIte
                     </p>
                   ) : (
                     <div className="mt-2 h-1.5 overflow-hidden rounded-full bg-parchment-deep" role="progressbar" aria-valuenow={u.pct} aria-valuemin={0} aria-valuemax={100} aria-label={`Uploading ${u.name}`}>
-                      <div className="h-full rounded-full bg-primary transition-all" style={{ width: `${u.pct}%` }} />
+                      <div className="h-full rounded-full bg-primary transition-[width] duration-200 ease-out" style={{ width: `${u.pct}%` }} />
                     </div>
                   )}
                 </div>

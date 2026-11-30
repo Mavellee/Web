@@ -82,7 +82,7 @@ export function MyProfile() {
           </aside>
           <section aria-label="Edit profile">
             <Tabs label="Profile sections" className="mb-8" tabs={TABS} value={tab} onChange={(t) => setParams({ tab: t })} />
-            <div role="tabpanel" aria-label={TABS.find((t) => t.value === tab)?.label} className="animate-rise">
+            <div role="tabpanel" aria-label={TABS.find((t) => t.value === tab)?.label}>
               {tab === "details" && (
                 <>
                   <BasicsSection key={JSON.stringify(data.interests)} profile={data} onSaved={saved} show={{ interests: false }} />

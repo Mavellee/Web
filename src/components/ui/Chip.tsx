@@ -11,7 +11,7 @@ export function Chip({ selected, onToggle, children, disabled, role = "checkbox"
       disabled={disabled}
       onClick={onToggle}
       className={cx(
-        "inline-flex min-h-10 items-center gap-1.5 rounded-full border px-4 text-sm font-medium transition duration-150",
+        "inline-flex min-h-10 items-center gap-1.5 rounded-full border px-4 text-sm font-medium transition duration-150 active:scale-[0.97]",
         selected ? "border-primary bg-primary text-surface shadow-soft" : "border-line bg-surface/70 text-ink-soft hover:border-primary/40 hover:text-ink",
         disabled && "opacity-50",
       )}

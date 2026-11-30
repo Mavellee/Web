@@ -86,7 +86,7 @@ export function SafetyMenu({ userId, name, matchId, onEnded }: { userId: string;
     <div className="relative" ref={root}>
       <IconButton icon="more" label={`Safety options for ${name}`} tone="soft" aria-haspopup="menu" aria-expanded={open === "menu"} onClick={() => setOpen(open === "menu" ? null : "menu")} />
       {open === "menu" && (
-        <div role="menu" className="absolute right-0 z-20 mt-2 w-56 overflow-hidden rounded-2xl border hairline bg-parchment p-1.5 shadow-lift animate-rise">
+        <div role="menu" className="absolute right-0 z-20 mt-2 w-56 overflow-hidden rounded-2xl border hairline bg-parchment p-1.5 shadow-lift origin-top-right animate-pop">
           {matchId && (
             <button role="menuitem" className="block w-full rounded-xl px-3 py-2.5 text-left text-sm hover:bg-ink/5" onClick={() => setOpen("unmatch")}>
               Unmatch

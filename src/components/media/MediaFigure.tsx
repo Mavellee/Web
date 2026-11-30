@@ -34,7 +34,7 @@ export function MediaFigure({ item, label, onOpen, action, className, frame }: {
               onLoad={() => setState("loaded")}
               onError={() => setState("error")}
               style={{ objectPosition: `${item.focusX}% ${item.focusY}%` }}
-              className={cx("block max-h-[85vh] w-full object-cover transition duration-500 group-hover:scale-[1.01]", frame, state === "loading" ? cx(!frame && "aspect-[4/5]", "opacity-0") : cx(!frame && "h-auto", "opacity-100"))}
+              className={cx("block max-h-[85vh] w-full object-cover transition-[opacity,transform] duration-500 group-hover:scale-[1.01]", frame, state === "loading" ? cx(!frame && "aspect-[4/5]", "opacity-0") : cx(!frame && "h-auto", "opacity-100"))}
             />
           )
         ) : (
