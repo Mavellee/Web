@@ -228,3 +228,11 @@ export function RequireAuth({ children, allowUnverified, allowNotOnboarded }: { 
   if (!allowNotOnboarded && !account.onboarded && !staff) return <Navigate to="/onboarding" replace />;
   return <>{children}</>;
 }
+
+/** Sends an onboarded member to the waitlist page while the app hasn't opened yet. Staff always get in. */
+export function RequireLaunched({ children }: { children: React.ReactNode }) {
+  const { account } = useAuth();
+  const staff = account?.role === "ADMIN" || account?.role === "MODERATOR";
+  if (account && !staff && account.onboarded && !account.launch.isLive) return <Navigate to="/waitlist" replace />;
+  return <>{children}</>;
+}

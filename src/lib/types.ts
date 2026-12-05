@@ -10,6 +10,8 @@ export interface Account {
   emailVerified: boolean;
   age: number | null;
   onboarded: boolean;
+  // Pre-launch waitlist. `total`/`isLive` move as people join; `position` is this member's own place in line.
+  launch: { total: number; target: number; isLive: boolean; position: number | null };
   displayName: string | null;
   profilePublished: boolean;
   discoveryPaused: boolean;

@@ -1,7 +1,7 @@
 import { lazy, Suspense } from "react";
 import { Navigate, Route, Routes } from "react-router-dom";
 import { PublicLayout } from "./components/layout/PublicLayout";
-import { AppShell, RequireAuth } from "./components/layout/AppShell";
+import { AppShell, RequireAuth, RequireLaunched } from "./components/layout/AppShell";
 import { Landing } from "./pages/public/Landing";
 import { About, Contact, Guidelines, HowItWorks, Intentions, NotFound, Privacy, Safety, Terms } from "./pages/public/ContentPages";
 import { ForgotPassword, Login, ResetPassword, Signup, VerifyEmail } from "./pages/auth/AuthPages";
@@ -11,6 +11,7 @@ import { Spinner } from "./components/ui/Spinner";
 // The signed-in app is split from the public site so visitors download less.
 const named = <T, K extends keyof T>(load: () => Promise<T>, name: K) => lazy(() => load().then((m) => ({ default: m[name] as React.ComponentType })));
 const Onboarding = named(() => import("./pages/auth/Onboarding"), "Onboarding");
+const Waitlist = named(() => import("./pages/auth/Waitlist"), "Waitlist");
 const Discover = named(() => import("./pages/app/Discover"), "Discover");
 const Likes = named(() => import("./pages/app/Likes"), "Likes");
 const Matches = named(() => import("./pages/app/Matches"), "Matches");
@@ -73,10 +74,20 @@ export function App() {
         }
       />
       <Route
+        path="waitlist"
+        element={
+          <RequireAuth>
+            <Waitlist />
+          </RequireAuth>
+        }
+      />
+      <Route
         path="app"
         element={
           <RequireAuth>
-            <AppShell />
+            <RequireLaunched>
+              <AppShell />
+            </RequireLaunched>
           </RequireAuth>
         }
       >

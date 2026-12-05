@@ -327,9 +327,10 @@ function PreviewStep({ profile, preview, onEdit, onPublished }: { profile: OwnPr
     try {
       if (discoverable !== profile.isDiscoverable) await api.post("/settings/discovery", { isDiscoverable: discoverable });
       await api.post("/profiles/me/publish");
-      await refresh();
+      const acc = await refresh();
       onPublished();
-      navigate("/app/discover", { replace: true });
+      const staff = acc?.role === "ADMIN" || acc?.role === "MODERATOR";
+      navigate(acc && !staff && !acc.launch.isLive ? "/waitlist" : "/app/discover", { replace: true });
     } catch (e) {
       setError(e instanceof ApiError ? e.message : "Couldn't publish. Please try again.");
     } finally {
